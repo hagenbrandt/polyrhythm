@@ -71,7 +71,7 @@ const handleSearch = () => {
 const handleReleaseClick = (release: Release) => {
   eventBus.publish({
     type: "release:viewed",
-    payload: { id: release.id, title: release.title },
+    payload: { id: release.id, title: release.title, timestamp: Date.now() },
   })
 }
 

@@ -1,0 +1,19 @@
+FROM node:24-alpine
+
+WORKDIR /app
+
+COPY .pnpmrc package.json pnpm-lock.yaml pnpm-workspace.yaml ./
+COPY apps/shell ./apps/shell
+COPY packages/tracker ./packages/tracker
+COPY apps/compendium ./apps/compendium
+COPY apps/mfe-artists ./apps/mfe-artists
+COPY apps/mfe-releases ./apps/mfe-releases
+COPY apps/mfe-recordings ./apps/mfe-recordings
+
+RUN npm install -g pnpm && pnpm config set minimumReleaseAge 0 && pnpm install
+
+RUN NODE_ENV=production pnpm --filter shell build
+
+EXPOSE 5173
+
+CMD ["pnpm", "--filter", "shell", "preview", "--host", "0.0.0.0", "--port", "5173"]

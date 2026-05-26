@@ -69,7 +69,7 @@ function App() {
   const handleArtistClick = (artist: Artist) => {
     eventBus.publish({
       type: "artist:viewed",
-      payload: { id: artist.id, name: artist.name },
+      payload: { id: artist.id, name: artist.name, timestamp: Date.now() },
     })
   }
 

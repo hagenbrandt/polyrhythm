@@ -7,8 +7,14 @@
     "dev": "pnpm --parallel -r --filter './apps/*' dev",
     "dev:gql": "node apps/gql-gateway/index.js",
     "build": "pnpm -r --filter './apps/*' build",
+    "run:all:mfe": "pnpm --filter mfe-artists build && pnpm --filter mfe-artists preview & pnpm --filter mfe-releases build && pnpm --filter mfe-releases preview & pnpm --filter mfe-recordings build && pnpm --filter mfe-recordings preview",
     "format": "prettier --write .",
-    "format:check": "prettier --check ."
+    "format:check": "prettier --check .",
+    "docker:build": "docker-compose build",
+    "docker:up": "docker-compose up",
+    "docker:down": "docker-compose down",
+    "docker:clean": "docker-compose down -v && docker system prune -f",
+    "docker:logs": "docker-compose logs -f"
   },
   "devDependencies": {
     "prettier": "^3.8.3"

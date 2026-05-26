@@ -64,7 +64,7 @@
   const handleRecordingClick = (recording: Recording) => {
     eventBus.publish({
       type: "recording:played",
-      payload: { id: recording.id, title: recording.title },
+      payload: { id: recording.id, title: recording.title, timestamp: Date.now() },
     })
   }
 

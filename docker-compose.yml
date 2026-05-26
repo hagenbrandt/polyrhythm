@@ -1,0 +1,64 @@
+version: "3.9"
+
+services:
+  proxy:
+    image: nginx:latest
+    container_name: polyrhythm-proxy
+    ports:
+      - "80:80"
+    volumes:
+      - ./nginx.conf:/etc/nginx/nginx.conf:ro
+    depends_on:
+      - shell
+      - mfe-artists
+      - mfe-releases
+      - mfe-recordings
+      - compendium
+    networks:
+      - polyrhythm
+  shell:
+    build:
+      context: .
+      dockerfile: Dockerfile.shell
+    container_name: polyrhythm-shell
+    environment:
+      - VITE_APP_NAME=shell
+    networks:
+      - polyrhythm
+
+  # MFE - Artists (React)
+  mfe-artists:
+    build:
+      context: .
+      dockerfile: Dockerfile.mfe-artists
+    container_name: polyrhythm-mfe-artists
+    networks:
+      - polyrhythm
+
+  mfe-releases:
+    build:
+      context: .
+      dockerfile: Dockerfile.mfe-releases
+    container_name: polyrhythm-mfe-releases
+    networks:
+      - polyrhythm
+
+  mfe-recordings:
+    build:
+      context: .
+      dockerfile: Dockerfile.mfe-recordings
+    container_name: polyrhythm-mfe-recordings
+    networks:
+      - polyrhythm
+
+  compendium:
+    build:
+      context: .
+      dockerfile: Dockerfile.compendium
+    container_name: polyrhythm-compendium
+    networks:
+      - polyrhythm
+
+networks:
+  polyrhythm:
+    driver: bridge
