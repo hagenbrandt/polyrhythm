@@ -14,7 +14,13 @@ export class MfeErrorBoundary extends Component<Props, State> {
   state: State = { failed: false, error: null }
 
   static getDerivedStateFromError(error: Error): State {
+    console.error("[Shell] MFE Error caught:", error)
     return { failed: true, error }
+  }
+
+  componentDidCatch(error: Error) {
+    console.error(`[Shell] ${this.props.name} failed:`, error.message)
+    console.error("Stack:", error.stack)
   }
 
   render() {
