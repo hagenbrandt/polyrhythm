@@ -1,0 +1,10 @@
+{
+  "latestErrorEvent": {
+    "code": "TYPE-001",
+    "message": "Failed to generate type declaration. Execute the below cmd to reproduce and fix the error. #TYPE-001\nargs: {\"cmd\":\"npx vue-tsc --project /Users/hbrandt/dev/polyrhythm/apps/mfe-releases/node_modules/.federation/tsconfig.b6a719378ef79f0cfd6cb094a320a7fa.json\"}\nView the docs to see how to solve: https://module-federation.io/guide/troubleshooting/type#type-001",
+    "args": {
+      "cmd": "npx vue-tsc --project /Users/hbrandt/dev/polyrhythm/apps/mfe-releases/node_modules/.federation/tsconfig.b6a719378ef79f0cfd6cb094a320a7fa.json"
+    },
+    "timestamp": 1779801369452
+  }
+}

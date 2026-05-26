@@ -89,8 +89,8 @@ importers:
         specifier: ^10.0.1
         version: 10.0.1(eslint@10.4.0)
       '@originjs/vite-plugin-federation':
-        specifier: ^1.4.1
-        version: 1.4.1
+        specifier: 1.2.3
+        version: 1.2.3
       '@types/node':
         specifier: ^24.12.3
         version: 24.12.4
@@ -130,10 +130,19 @@ importers:
       '@polyrhythm/tracker':
         specifier: workspace:^
         version: link:../../packages/tracker
+      react:
+        specifier: ^19.2.6
+        version: 19.2.6
+      react-dom:
+        specifier: ^19.2.6
+        version: 19.2.6(react@19.2.6)
+      svelte:
+        specifier: ^5.55.5
+        version: 5.55.9(@typescript-eslint/types@8.60.0)
     devDependencies:
       '@originjs/vite-plugin-federation':
-        specifier: ^1.4.1
-        version: 1.4.1
+        specifier: 1.2.3
+        version: 1.2.3
       '@sveltejs/vite-plugin-svelte':
         specifier: ^7.1.2
         version: 7.1.2(svelte@5.55.9(@typescript-eslint/types@8.60.0))(vite@8.0.14(@types/node@24.12.4))
@@ -143,9 +152,15 @@ importers:
       '@types/node':
         specifier: ^24.12.3
         version: 24.12.4
-      svelte:
-        specifier: ^5.55.5
-        version: 5.55.9(@typescript-eslint/types@8.60.0)
+      '@types/react':
+        specifier: ^19.2.14
+        version: 19.2.15
+      '@types/react-dom':
+        specifier: ^19.2.3
+        version: 19.2.3(@types/react@19.2.15)
+      '@vitejs/plugin-react':
+        specifier: ^6.0.1
+        version: 6.0.2(vite@8.0.14(@types/node@24.12.4))
       svelte-check:
         specifier: ^4.4.8
         version: 4.4.8(picomatch@4.0.4)(svelte@5.55.9(@typescript-eslint/types@8.60.0))(typescript@6.0.3)
@@ -161,16 +176,31 @@ importers:
       '@polyrhythm/tracker':
         specifier: workspace:^
         version: link:../../packages/tracker
+      react:
+        specifier: ^19.2.6
+        version: 19.2.6
+      react-dom:
+        specifier: ^19.2.6
+        version: 19.2.6(react@19.2.6)
       vue:
         specifier: ^3.5.34
         version: 3.5.34(typescript@6.0.3)
     devDependencies:
       '@originjs/vite-plugin-federation':
-        specifier: ^1.4.1
-        version: 1.4.1
+        specifier: 1.2.3
+        version: 1.2.3
       '@types/node':
         specifier: ^24.12.3
         version: 24.12.4
+      '@types/react':
+        specifier: ^19.2.14
+        version: 19.2.15
+      '@types/react-dom':
+        specifier: ^19.2.3
+        version: 19.2.3(@types/react@19.2.15)
+      '@vitejs/plugin-react':
+        specifier: ^6.0.1
+        version: 6.0.2(vite@8.0.14(@types/node@24.12.4))
       '@vitejs/plugin-vue':
         specifier: ^6.0.6
         version: 6.0.7(vite@8.0.14(@types/node@24.12.4))(vue@3.5.34(typescript@6.0.3))
@@ -203,8 +233,8 @@ importers:
         specifier: ^10.0.1
         version: 10.0.1(eslint@10.4.0)
       '@originjs/vite-plugin-federation':
-        specifier: ^1.4.1
-        version: 1.4.1
+        specifier: 1.2.3
+        version: 1.2.3
       '@types/node':
         specifier: ^24.12.3
         version: 24.12.4
@@ -505,6 +535,10 @@ packages:
     peerDependencies:
       '@emnapi/core': ^1.7.1
       '@emnapi/runtime': ^1.7.1
+
+  '@originjs/vite-plugin-federation@1.2.3':
+    resolution: {integrity: sha512-9uHeyOLV1kMB4MT6D9MGbC2QbiX7m8U7cJWvimNBQBtP1S2qc4KPlNa7VK6Rfukjk/UGL1etwjLhkeBrEWh9bQ==}
+    engines: {node: '>=14.0.0', pnpm: '>=7.0.1'}
 
   '@originjs/vite-plugin-federation@1.4.1':
     resolution: {integrity: sha512-Uo08jW5pj1t58OUKuZNkmzcfTN2pqeVuAWCCiKf/75/oll4Efq4cHOqSE1FXMlvwZNGDziNdDyBbQ5IANem3CQ==}
@@ -2055,6 +2089,11 @@ snapshots:
       '@emnapi/runtime': 1.10.0
       '@tybys/wasm-util': 0.10.2
     optional: true
+
+  '@originjs/vite-plugin-federation@1.2.3':
+    dependencies:
+      estree-walker: 3.0.3
+      magic-string: 0.27.0
 
   '@originjs/vite-plugin-federation@1.4.1':
     dependencies:
