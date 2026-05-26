@@ -1,0 +1,19 @@
+{
+  "name": "polyrhythm",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "dev": "pnpm --parallel -r --filter './apps/*' dev",
+    "dev:gql": "node apps/gql-gateway/index.js",
+    "build": "pnpm -r --filter './apps/*' build",
+    "format": "prettier --write .",
+    "format:check": "prettier --check ."
+  },
+  "devDependencies": {
+    "prettier": "^3.8.3"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC"
+}

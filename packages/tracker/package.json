@@ -1,0 +1,10 @@
+{
+  "name": "@polyrhythm/tracker",
+  "version": "0.0.1",
+  "type": "module",
+  "exports": {
+    "./types": "./types.ts",
+    "./bus": "./bus.ts",
+    "./instrument": "./instrument.ts"
+  }
+}

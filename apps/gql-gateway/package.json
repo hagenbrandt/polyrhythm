@@ -1,0 +1,11 @@
+{
+  "name": "gql-gateway",
+  "type": "module",
+  "scripts": {
+    "dev": "node index.js"
+  },
+  "dependencies": {
+    "@apollo/server": "^5.5.1",
+    "graphql": "^16.14.0"
+  }
+}
