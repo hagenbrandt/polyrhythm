@@ -2,12 +2,15 @@ FROM node:24-alpine
 
 WORKDIR /app
 
-COPY .pnpmrc package.json pnpm-lock.yaml pnpm-workspace.yaml ./
-COPY apps/compendium ./apps/compendium
-COPY packages/tracker ./packages/tracker
-COPY scripts ./scripts
+RUN npm install -g pnpm
 
-RUN npm install -g pnpm && pnpm config set minimumReleaseAge 0 && pnpm install
+COPY .pnpmrc pnpm-lock.yaml pnpm-workspace.yaml package.json ./
+
+RUN pnpm config set minimumReleaseAge 0 && pnpm ci
+
+COPY packages/tracker ./packages/tracker
+COPY apps/compendium ./apps/compendium
+COPY scripts ./scripts
 
 RUN NODE_ENV=production pnpm --filter compendium build
 

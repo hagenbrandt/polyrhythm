@@ -2,15 +2,18 @@ FROM node:24-alpine
 
 WORKDIR /app
 
-COPY .pnpmrc package.json pnpm-lock.yaml pnpm-workspace.yaml ./
-COPY apps/shell ./apps/shell
+RUN npm install -g pnpm
+
+COPY .pnpmrc pnpm-lock.yaml pnpm-workspace.yaml package.json ./
+
+RUN pnpm config set minimumReleaseAge 0 && pnpm ci
+
 COPY packages/tracker ./packages/tracker
+COPY apps/shell ./apps/shell
 COPY apps/compendium ./apps/compendium
 COPY apps/mfe-artists ./apps/mfe-artists
 COPY apps/mfe-releases ./apps/mfe-releases
 COPY apps/mfe-recordings ./apps/mfe-recordings
-
-RUN npm install -g pnpm && pnpm config set minimumReleaseAge 0 && pnpm install
 
 RUN NODE_ENV=production pnpm --filter shell build
 
