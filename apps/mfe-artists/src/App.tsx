@@ -81,6 +81,7 @@ function App() {
       <form onSubmit={handleSearch} className="search-form">
         <input
           type="text"
+          name="q"
           placeholder="Search for an artist..."
           value={search}
           onChange={(e) => setSearch(e.target.value)}

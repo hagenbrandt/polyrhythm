@@ -1,35 +1,30 @@
 import type { TrackingEvent } from "./types"
-
 export type { TrackingEvent }
+export { initGlobalEventCapture } from "./delegated-listener"
 
-const STORAGE_KEY = "polyrhythm:events"
+const CHANNEL_NAME = "polyrhythm-events"
+
+const channel = (() => {
+  try {
+    return new BroadcastChannel(CHANNEL_NAME)
+  } catch {
+    return null
+  }
+})()
 
 export const eventBus = {
   publish(event: TrackingEvent) {
-    const stored = localStorage.getItem(STORAGE_KEY)
-    const events: TrackingEvent[] = stored ? JSON.parse(stored) : []
-
-    events.push(event)
-
-    const recentEvents = events.slice(-100)
-
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(recentEvents))
+    if (channel) {
+      channel.postMessage(event)
+    }
 
     window.dispatchEvent(new CustomEvent("polyrhythm-event", { detail: event }))
   },
 
   subscribe(handler: (event: TrackingEvent) => void): () => void {
-    const onStorageChange = (e: StorageEvent) => {
-      if (e.key === STORAGE_KEY && e.newValue) {
-        try {
-          const events: TrackingEvent[] = JSON.parse(e.newValue)
-          const lastEvent = events[events.length - 1]
-          if (lastEvent) {
-            handler(lastEvent)
-          }
-        } catch (error) {
-          console.error("Failed to parse tracking events from storage:", error)
-        }
+    const onChannelMessage = (e: MessageEvent) => {
+      if (e.data && e.data.type && e.data.payload) {
+        handler(e.data as TrackingEvent)
       }
     }
 
@@ -40,11 +35,15 @@ export const eventBus = {
       }
     }
 
-    window.addEventListener("storage", onStorageChange)
+    if (channel) {
+      channel.addEventListener("message", onChannelMessage)
+    }
     window.addEventListener("polyrhythm-event", onCustomEvent)
 
     return () => {
-      window.removeEventListener("storage", onStorageChange)
+      if (channel) {
+        channel.removeEventListener("message", onChannelMessage)
+      }
       window.removeEventListener("polyrhythm-event", onCustomEvent)
     }
   },

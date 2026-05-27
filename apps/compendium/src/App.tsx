@@ -4,6 +4,7 @@ import "./App.css"
 
 interface EventStats {
   total: number
+  browserEvents: number
   artistsViewed: Set<string>
   releasesViewed: Set<string>
   recordingsPlayed: Set<string>
@@ -19,12 +20,25 @@ interface EventPayload {
   percent?: number
   id?: string
   title?: string
+  formData?: Record<string, string>
+  submittedVia?: string
+  metadata?: {
+    elementId?: string
+    className?: string
+    tagName?: string
+    text?: string
+    inputValue?: string
+    from?: string
+    to?: string
+    [key: string]: string | undefined
+  }
 }
 
 function App() {
   const [events, setEvents] = useState<TrackingEvent[]>([])
   const [stats, setStats] = useState<EventStats>({
     total: 0,
+    browserEvents: 0,
     artistsViewed: new Set(),
     releasesViewed: new Set(),
     recordingsPlayed: new Set(),
@@ -48,6 +62,12 @@ function App() {
           newStats.recordingsPlayed.add(event.payload.id)
         } else if (event.type === "mfe:mounted") {
           newStats.mfesLoaded.add(event.payload.name)
+        } else if (
+          event.type === "browser:click" ||
+          event.type === "browser:submit" ||
+          event.type === "browser:navigation"
+        ) {
+          newStats.browserEvents += 1
         }
 
         return newStats
@@ -61,9 +81,11 @@ function App() {
 
   const eventIcon: Record<TrackingEvent["type"], string> = {
     "page:loaded": "📄",
+    "page:navigated": "📍",
     "mfe:mounted": "🚀",
-    click: "🖱️",
-    "scroll:depth": "📜",
+    "browser:click": "🖱️",
+    "browser:submit": "✅",
+    "browser:navigation": "🔗",
     "artist:viewed": "👤",
     "release:viewed": "💿",
     "recording:played": "🎵",
@@ -71,9 +93,11 @@ function App() {
 
   const eventColor: Record<TrackingEvent["type"], string> = {
     "page:loaded": "#9ca3af",
+    "page:navigated": "#6b21a8",
     "mfe:mounted": "#10b981",
-    click: "#3b82f6",
-    "scroll:depth": "#f59e0b",
+    "browser:click": "#3b82f6",
+    "browser:submit": "#22c55e",
+    "browser:navigation": "#06b6d4",
     "artist:viewed": "#8b5cf6",
     "release:viewed": "#ec4899",
     "recording:played": "#f97316",
@@ -84,15 +108,30 @@ function App() {
   }
 
   const formatPayload = (payload: EventPayload): string => {
-    return Object.entries(payload)
-      .map(([key, value]) => {
-        if (key === "timestamp") {
-          return null
-        }
-        return `${key}: ${value}`
-      })
-      .filter((x): x is string => x !== null)
-      .join(" • ")
+    const parts: string[] = []
+
+    if (payload.formData && Object.keys(payload.formData).length > 0) {
+      parts.push(`📝 ${JSON.stringify(payload.formData)}`)
+    }
+
+    if (payload.submittedVia) {
+      parts.push(`via ${payload.submittedVia}`)
+    }
+
+    if (payload.metadata) {
+      const { text, tagName, inputValue } = payload.metadata
+      if (text) parts.push(`"${text}"`)
+      if (tagName) parts.push(`<${tagName}>`)
+      if (inputValue) parts.push(`input: "${inputValue}"`)
+    }
+
+    Object.entries(payload).forEach(([key, value]) => {
+      if (key === "timestamp" || key === "metadata" || key === "formData" || key === "submittedVia")
+        return
+      if (value) parts.push(`${key}: ${value}`)
+    })
+
+    return parts.join(" • ") || "—"
   }
 
   return (
@@ -106,6 +145,10 @@ function App() {
         <div className="stat-card">
           <div className="stat-value">{stats.total}</div>
           <div className="stat-label">Total Events</div>
+        </div>
+        <div className="stat-card">
+          <div className="stat-value">{stats.browserEvents}</div>
+          <div className="stat-label">Browser Events</div>
         </div>
         <div className="stat-card">
           <div className="stat-value">{stats.mfesLoaded.size}</div>
@@ -132,17 +175,25 @@ function App() {
         >
           All Events ({events.length})
         </button>
-        {(["mfe:mounted", "artist:viewed", "release:viewed", "recording:played"] as const).map(
-          (type) => (
-            <button
-              key={type}
-              className={`filter-btn ${filter === type ? "active" : ""}`}
-              onClick={() => setFilter(type)}
-            >
-              {eventIcon[type]} {type} ({events.filter((e) => e.type === type).length})
-            </button>
-          )
-        )}
+        {(
+          [
+            "mfe:mounted",
+            "browser:click",
+            "browser:submit",
+            "browser:navigation",
+            "artist:viewed",
+            "release:viewed",
+            "recording:played",
+          ] as const
+        ).map((type) => (
+          <button
+            key={type}
+            className={`filter-btn ${filter === type ? "active" : ""}`}
+            onClick={() => setFilter(type)}
+          >
+            {eventIcon[type]} {type} ({events.filter((e) => e.type === type).length})
+          </button>
+        ))}
       </div>
 
       <div className="events-container">

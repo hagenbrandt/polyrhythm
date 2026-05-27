@@ -90,6 +90,7 @@
     <input
       bind:value={search}
       type="text"
+      name="q"
       placeholder="Search for a recording..."
       class="search-input"
     />
