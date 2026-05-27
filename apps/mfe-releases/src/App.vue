@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { ref } from "vue"
 import { eventBus } from "@polyrhythm/tracker/bus"
+import { SEARCH_INPUT_NAME } from "@polyrhythm/tracker/constants"
 
 interface Release {
   id: string
@@ -90,7 +91,7 @@ const getArtistNames = (release: Release): string => {
       <input
         v-model="search"
         type="text"
-        name="q"
+        :name="SEARCH_INPUT_NAME"
         placeholder="Search for a release..."
         class="search-input"
       />

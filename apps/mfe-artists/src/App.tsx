@@ -1,5 +1,6 @@
 import { useState, useEffect } from "react"
 import { eventBus } from "@polyrhythm/tracker/bus"
+import { SEARCH_INPUT_NAME } from "@polyrhythm/tracker/constants"
 import "./App.css"
 
 interface Artist {
@@ -81,7 +82,7 @@ function App() {
       <form onSubmit={handleSearch} className="search-form">
         <input
           type="text"
-          name="q"
+          name={SEARCH_INPUT_NAME}
           placeholder="Search for an artist..."
           value={search}
           onChange={(e) => setSearch(e.target.value)}

@@ -7,6 +7,7 @@
     "./types": "./types.ts",
     "./bus": "./bus.ts",
     "./instrument": "./instrument.ts",
-    "./delegated-listener": "./delegated-listener.ts"
+    "./delegated-listener": "./delegated-listener.ts",
+    "./constants": "./constants.ts"
   }
 }

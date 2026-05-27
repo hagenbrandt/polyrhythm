@@ -1,5 +1,6 @@
 <script lang="ts">
   import { eventBus } from "@polyrhythm/tracker/bus"
+  import { SEARCH_INPUT_NAME } from "@polyrhythm/tracker/constants"
 
   interface Recording {
     id: string
@@ -90,7 +91,7 @@
     <input
       bind:value={search}
       type="text"
-      name="q"
+      name={SEARCH_INPUT_NAME}
       placeholder="Search for a recording..."
       class="search-input"
     />
